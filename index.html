@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Ivana</title>
+    <style>
+        * { box-sizing: border-box; }
+        body, html { height: 100%; margin: 0; font-family: 'Georgia', serif; overflow: hidden; background-color: #000; }
+
+        /* Video Background */
+        #bg-video {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            filter: brightness(50%);
+            z-index: -1;
+            object-fit: cover;
+        }
+
+        /* Gmail Notification */
+        #gmail-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 20px;
+            border-radius: 30px;
+            text-align: center;
+            width: 85%;
+            max-width: 350px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            z-index: 100;
+        }
+
+        .gmail-icon { width: 60px; margin-bottom: 20px; }
+
+        /* Love Letter Screen */
+        #love-screen {
+            display: none;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.2);
+            width: 90%;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        h1 { font-size: 2rem; margin-bottom: 15px; color: #ffccd5; }
+        .love-text { font-size: 1.1rem; line-height: 1.8; text-align: left; }
+
+        /* Buttons */
+        .btn-box { margin-top: 25px; position: relative; width: 100%; height: 60px; }
+        button {
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        #yes-btn { background: #ff4d6d; color: white; }
+        #no-btn { background: #6c757d; color: white; position: absolute; transition: 0.2s; }
+
+        #final-screen { display: none; text-align: center; color: white; }
+    </style>
+</head>
+<body>
+
+    <video id="bg-video" loop playsinline>
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        </video>
+
+    <div id="gmail-container" onclick="openMessage()">
+        <img class="gmail-icon" src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg">
+        <h2 style="margin:0; color: #333;">New Message</h2>
+        <p style="color: #666;">From: Your Favorite Person ❤️</p>
+        <p style="color: #ff4d6d; font-weight: bold; margin-top: 15px;">Tap to Open</p>
+    </div>
+
+    <div id="love-screen">
+        <div class="glass-card">
+            <h1>My Dearest Ivana,</h1>
+            <div class="love-text">
+                <p>Ivana, I wanted to create something as special as you are. Even though we are miles apart, my heart is always right there with you.</p>
+                <p>I miss the way you laugh, the way you look at me, and just being in the same room as you. Every day without you is a day spent counting down until I can hold you again.</p>
+                <p>You aren't just my girlfriend; you're my best friend and my home. I wrote this because I wanted you to know that no amount of distance will ever change how much I love you.</p>
+                <p><strong>So, Ivana... will you be my Valentine?</strong></p>
+            </div>
+            <div class="btn-box">
+                <button id="yes-btn" onclick="sayYes()">YES!</button>
+                <button id="no-btn" onmouseover="moveNo()" onclick="moveNo()">No</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="final-screen">
+        <h1 style="font-size: 4rem;">🌹</h1>
+        <h1>Forever Yours!</h1>
+        <p style="font-size: 1.3rem;">I love you to the moon and back, Ivana.</p>
+    </div>
+
+    <script>
+        const video = document.getElementById('bg-video');
+        
+        function openMessage() {
+            video.play();
+            document.getElementById('gmail-container').style.display = 'none';
+            const screen = document.getElementById('love-screen');
+            screen.style.display = 'flex';
+            setTimeout(() => screen.style.opacity = '1', 50);
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('no-btn');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function sayYes() {
+            document.getElementById('love-screen').style.display = 'none';
+            document.getElementById('final-screen').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
